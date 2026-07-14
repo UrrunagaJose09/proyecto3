@@ -1,0 +1,18 @@
+services:
+
+  backend:
+    build: ./backend
+    container_name: gauss_seidel_backend
+    ports:
+      - "8000:8000"
+    restart: always
+
+
+  frontend:
+    build: ./frontend
+    container_name: gauss_seidel_frontend
+    ports:
+      - "8550:8550"
+    depends_on:
+      - backend
+    restart: always
